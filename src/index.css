@@ -1,0 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Thème sombre — bleu nuit + cyan/turquoise + violet doux */
+  :root,
+  .dark {
+    --bg: 213 52% 6%;
+    --surface: 211 40% 11%;
+    --surface2: 209 34% 15%;
+    --border: 208 28% 23%;
+    --text: 200 30% 94%;
+    --muted: 207 16% 64%;
+    --accent: 180 80% 50%;
+    --violet: 258 82% 72%;
+    --success: 152 62% 46%;
+    --danger: 0 75% 67%;
+    --warning: 40 92% 60%;
+  }
+  .light {
+    --bg: 200 32% 96%;
+    --surface: 0 0% 100%;
+    --surface2: 200 26% 93%;
+    --border: 204 20% 85%;
+    --text: 211 44% 13%;
+    --muted: 207 14% 40%;
+    --accent: 186 84% 32%;
+    --violet: 258 60% 56%;
+    --success: 152 56% 34%;
+    --danger: 0 64% 50%;
+    --warning: 38 80% 42%;
+  }
+
+  * { border-color: hsl(var(--border)); }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-bg text-ink font-sans antialiased; margin: 0; }
+  ::selection { background: hsl(var(--accent) / 0.3); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-surface shadow-card; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface2 px-2.5 py-1 text-xs font-medium text-muted; }
+  .focus-ring { @apply outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg; }
+  .animate-in { animation: dc-fade 0.3s ease both; }
+}
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+@keyframes dc-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* React Flow — thème sombre */
+.react-flow__attribution { display: none; }
+.react-flow__controls { background: hsl(var(--surface)); border: 1px solid hsl(var(--border)); border-radius: 10px; overflow: hidden; }
+.react-flow__controls-button { background: hsl(var(--surface)); border-bottom: 1px solid hsl(var(--border)); color: hsl(var(--text)); }
+.react-flow__controls-button:hover { background: hsl(var(--surface2)); }
+.react-flow__controls-button svg { fill: hsl(var(--text)); }
+.react-flow__minimap { background: hsl(var(--surface)) !important; border-radius: 10px; }
+
+@media print {
+  body * { visibility: hidden !important; }
+  #print-report, #print-report * { visibility: visible !important; }
+  #print-report { position: absolute; left: 0; top: 0; width: 100%; padding: 24px 32px; background: #fff; color: #0b1020; }
+  @page { margin: 14mm; }
+}
